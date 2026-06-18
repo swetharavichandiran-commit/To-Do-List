@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>To-Do List</title>
+</head>
+<body>
+<h2>To-Do List</h2>
+<input type="text" id="taskInput" placeholder="Enter a task">
+<button onclick="addTask()">Add</button>
+<ul id="taskList"></ul>
+<script>
+function addTask() {
+let input = document.getElementById("taskInput");
+let task = input.value;
+     if (task === "") {
+ alert("Please enter a task");
+return;
+}
+let li = document.createElement("li");
+let checkbox = document.createElement("input");
+ checkbox.type = "checkbox";
+checkbox.onchange = function() {
+if (checkbox.checked) {
+ li.style.textDecoration = "line-through";
+} else {
+ li.style.textDecoration = "none";
+ }
+ };
+
+let text = document.createTextNode(" " + task + " ");
+
+let deleteButton = document.createElement("button");
+deleteButton.innerText = "Delete";
+
+deleteButton.onclick = function() {
+li.remove();
+ };
+
+ li.appendChild(checkbox);
+li.appendChild(text);
+li.appendChild(deleteButton);
+document.getElementById("taskList").appendChild(li);
+input.value = "";
+
+ }
+
+</script>
+
+</body>
+</html>
